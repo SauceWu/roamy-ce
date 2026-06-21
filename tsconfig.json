@@ -1,0 +1,10 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/core" },
+    { "path": "./packages/api-client" },
+    { "path": "./packages/auth" },
+    { "path": "./apps/mcp-server" },
+    { "path": "./apps/api" }
+  ]
+}

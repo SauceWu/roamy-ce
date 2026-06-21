@@ -1,0 +1,3 @@
+# Hosted Mini App build artifact — reproduced by `npm run build` (reuses
+# apps/app/dist + injected telegram-web-app.js & tg-bootstrap). Not committed.
+dist-web/

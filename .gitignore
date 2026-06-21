@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Local sqlite persistence (node:sqlite) — never commit the DB
+roamy.db
+roamy.db-shm
+roamy.db-wal
+*.db
+*.db-shm
+*.db-wal

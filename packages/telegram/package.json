@@ -1,0 +1,26 @@
+{
+  "name": "@roamy/telegram",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -b",
+    "check:purity": "node ../../apps/app/scripts/check-bundle-purity.mjs dist-web"
+  },
+  "dependencies": {
+    "@roamy/api-client": "*"
+  }
+}

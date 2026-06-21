@@ -1,0 +1,43 @@
+<!--
+  Telegram Mini App entry TEMPLATE for @roamy/telegram.
+
+  The actual hosted entry is produced by scripts/build.mjs, which takes the real
+  Phase-4 web export (apps/app/dist/index.html) and injects the two snippets
+  below into its <head>, BEFORE any app JS. This file documents the exact
+  injection contract (and is the source the build copies the snippets from).
+
+  Injection contract (RESEARCH Pitfall 2 — runtime MUST load before app JS):
+    1. <script src="https://telegram.org/js/telegram-web-app.js"></script>
+       The official, only-supported Telegram WebApp runtime. It populates
+       window.Telegram.WebApp, which tg-adapter probes. Loaded synchronously in
+       <head> so it is present before the app bundle runs.
+    2. The adapter bootstrap (./tg-bootstrap.js, an ES module) which calls
+       initWebApp() to drive ready()/expand() inside the webview. Outside a
+       Telegram webview it degrades to a no-op.
+
+  Asset paths in apps/app/dist/index.html are absolute (/_expo/...), i.e. the
+  export assumes domain-root hosting; serve the built dist-web/ at the root of
+  your HTTPS origin (ngrok for v1) so all assets resolve same-origin (Pitfall 3).
+
+  Zero secrets: neither snippet references TELEGRAM_BOT_TOKEN or any key — the
+  client only transports the RAW initData via getTelegramAuthHeader().
+-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <!-- 1. Official Telegram WebApp runtime — MUST load before any app JS. -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <!-- 2. Adapter bootstrap: ready()/expand() + theme; no-op outside webview. -->
+    <script type="module" src="./tg-bootstrap.js"></script>
+    <!-- App JS (entry-*.js) from the reused Phase-4 web export is injected AFTER
+         the two scripts above by scripts/build.mjs. -->
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
